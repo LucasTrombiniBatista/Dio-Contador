@@ -1,18 +1,23 @@
-## Getting Started
+# Contador — exceção na prática
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Exercício do bootcamp **Java Básico da DIO** para praticar exceção customizada e fluxo de controle.
 
-## Folder Structure
+O programa lê dois números inteiros e imprime uma contagem de 1 até a diferença entre eles. Se o primeiro for maior que o segundo, lança `ParametrosInvalidosException` com a mensagem "o segundo parâmetro deve ser maior que o primeiro" — que o `main` captura e mostra sem stack trace.
 
-The workspace contains two folders by default, where:
+```java
+static void contar(int parametroUm, int parametroDois) throws ParametrosInvalidosException {
+    if (parametroUm > parametroDois) throw new ParametrosInvalidosException();
+    for (int i = 1; i <= parametroDois - parametroUm; i++) System.out.println("Imprimindo o número " + i);
+}
+```
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Rodar
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+```bash
+javac -d bin src/*.java
+java -cp bin Contador
+```
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+Exemplo: primeiro parâmetro `2`, segundo `6` → imprime 1, 2, 3, 4. Primeiro `6`, segundo `2` → "O segundo parâmetro deve ser maior que o primeiro".
 
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+> Projeto de estudo do bootcamp Java da DIO.
